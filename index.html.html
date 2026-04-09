@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FortivaCraft - Modern Web Design Agency</title>
+    <meta name="description" content="FortivaCraft creates high-performance websites that help businesses attract more customers.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --brand-name: 'FortivaCraft';
+            --contact-email: 'craftfortiva@gmail.com';
+            --contact-phone: '+1 917 936 0951';
+            --contact-instagram: 'https://instagram.com/fortivacraft';
+            --contact-instagram-handle: '@fortivacraft';
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .animate-fadeIn { animation: fadeIn 0.8s ease-out; }
+        .animate-shake { animation: shake 0.5s ease-in-out; }
+        .slideUp { animation: slideUp 0.6s ease-out forwards; }
+
+        html { scroll-behavior: smooth; }
+
+        /* ── Builder-scoped dark mode (does NOT touch body) ── */
+        .builder-dark {
+            background-color: #0f172a !important;
+            color: #e2e8f0 !important;
+        }
+        .builder-dark .builder-preview-inner {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: #e2e8f0;
+        }
+        .builder-dark .builder-preview-inner .preview-heading {
+            color: #f1f5f9;
+        }
+        .builder-dark .builder-preview-inner .preview-subtext {
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-900 transition-colors duration-300">
+
+    <!-- ═══════════════════════════════════════════
+         NAVIGATION  –  Logo LEFT, Links CENTERED
+    ════════════════════════════════════════════ -->
+    <nav class="fixed w-full top-0 z-50 transition-all duration-300 bg-transparent" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 relative flex items-center">
+
+            <!-- Logo – stays left -->
+            <div class="z-10">
+                <div class="text-2xl font-bold tracking-tight">
+                    <span class="bg-gradient-to-r from-slate-900 to-slate-700 bg-clip-text text-transparent" id="brandName">
+                        FortivaCraft
+                    </span>
+                </div>
+            </div>
+
+            <!-- Nav links – absolutely centered in the full bar -->
+            <div class="hidden md:flex items-center gap-12 absolute left-0 right-0 justify-center pointer-events-none">
+                <button onclick="smoothScroll('home')"    class="pointer-events-auto text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">Home</button>
+                <button onclick="smoothScroll('about')"   class="pointer-events-auto text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">About</button>
+                <button onclick="smoothScroll('work')"    class="pointer-events-auto text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">Work</button>
+                <button onclick="smoothScroll('contact')" class="pointer-events-auto text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">Contact</button>
+            </div>
+
+            <!-- Mobile hamburger -->
+            <button onclick="toggleMenu()" class="md:hidden ml-auto p-2 hover:bg-slate-100 rounded-lg z-10">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200">
+            <div class="max-w-7xl mx-auto px-6 py-4 space-y-3">
+                <button onclick="smoothScroll('home');toggleMenu()"    class="block w-full text-left py-2 text-slate-600 hover:text-slate-900 transition-colors">Home</button>
+                <button onclick="smoothScroll('about');toggleMenu()"   class="block w-full text-left py-2 text-slate-600 hover:text-slate-900 transition-colors">About</button>
+                <button onclick="smoothScroll('work');toggleMenu()"    class="block w-full text-left py-2 text-slate-600 hover:text-slate-900 transition-colors">Work</button>
+                <button onclick="smoothScroll('contact');toggleMenu()" class="block w-full text-left py-2 text-slate-600 hover:text-slate-900 transition-colors">Contact</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════
+         HERO SECTION
+    ════════════════════════════════════════════ -->
+    <section id="home" class="pt-32 pb-20 relative overflow-hidden">
+        <div class="absolute inset-0 -z-10">
+            <div class="absolute top-20 right-0 w-96 h-96 bg-slate-100 rounded-full blur-3xl opacity-40"></div>
+            <div class="absolute bottom-0 left-1/4 w-96 h-96 bg-slate-50 rounded-full blur-3xl opacity-40"></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 text-center space-y-8 animate-fadeIn">
+            <div class="space-y-4">
+                <h1 class="text-6xl md:text-7xl font-bold tracking-tight leading-tight">
+                    <span class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 bg-clip-text text-transparent">
+                        We build clean, modern websites for local businesses.
+                    </span>
+                </h1>
+                <!-- FIX #2: Expanded bio paragraph -->
+                <p class="text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
+                    FortivaCraft builds high-performance, modern websites for local businesses designed to attract real customers and increase conversions. We focus on clean design, fast loading speed, and user-friendly layouts tailored for restaurants, service businesses, and retail shops.
+                </p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+                <button onclick="smoothScroll('work'); trackClick('view_work')" class="px-8 py-4 bg-slate-900 text-white rounded-lg font-semibold hover:shadow-2xl hover:shadow-slate-900/20 transition-all duration-300 hover:-translate-y-1">
+                    View Our Work →
+                </button>
+                <button onclick="smoothScroll('contact'); trackClick('contact_cta')" class="px-8 py-4 bg-slate-100 text-slate-900 rounded-lg font-semibold hover:bg-slate-200 transition-all duration-300 hover:-translate-y-1">
+                    Contact Us
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         PORTFOLIO SECTION
+    ════════════════════════════════════════════ -->
+    <section id="work" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center space-y-4 mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold tracking-tight">Featured Work</h2>
+                <p class="text-xl text-slate-600">Websites designed to drive real results</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="group cursor-pointer slideUp" onclick="openProject(0)" style="animation-delay:0s">
+                    <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl overflow-hidden h-96 shadow-lg group-hover:shadow-2xl transition-all duration-500 group-hover:scale-105 relative p-8 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-3 py-1 bg-white/30 backdrop-blur-md text-sm font-semibold rounded-full text-slate-700 mb-4">Fine Dining</span>
+                            <h3 class="text-2xl font-bold text-slate-900">Bella Vista Restaurant</h3>
+                        </div>
+                        <div class="flex items-end justify-between">
+                            <p class="text-sm text-slate-700">Modern reservation system with digital menu showcase. Increased bookings by 240%.</p>
+                            <i class="fas fa-arrow-right text-slate-900 text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 2 -->
+                <div class="group cursor-pointer slideUp" onclick="openProject(1)" style="animation-delay:0.15s">
+                    <div class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl overflow-hidden h-96 shadow-lg group-hover:shadow-2xl transition-all duration-500 group-hover:scale-105 relative p-8 flex flex-col justify-between text-white">
+                        <div>
+                            <span class="inline-block px-3 py-1 bg-white/30 backdrop-blur-md text-sm font-semibold rounded-full text-white mb-4">Barbershop</span>
+                            <h3 class="text-2xl font-bold">The Barber Collective</h3>
+                        </div>
+                        <div class="flex items-end justify-between">
+                            <p class="text-sm text-slate-200">Sleek booking interface with real-time availability. 3x more appointments booked online.</p>
+                            <i class="fas fa-arrow-right text-white text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 3 -->
+                <div class="group cursor-pointer slideUp" onclick="openProject(2)" style="animation-delay:0.3s">
+                    <div class="bg-gradient-to-br from-orange-50 to-yellow-50 rounded-2xl overflow-hidden h-96 shadow-lg group-hover:shadow-2xl transition-all duration-500 group-hover:scale-105 relative p-8 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-3 py-1 bg-white/30 backdrop-blur-md text-sm font-semibold rounded-full text-slate-700 mb-4">Coffee Shop</span>
+                            <h3 class="text-2xl font-bold text-slate-900">Local Brew Coffee</h3>
+                        </div>
+                        <div class="flex items-end justify-between">
+                            <p class="text-sm text-slate-700">Warm, inviting design highlighting signature blends and location. Community first.</p>
+                            <i class="fas fa-arrow-right text-slate-900 text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         PROJECT MODAL  –  FIX #3: Real content
+    ════════════════════════════════════════════ -->
+    <div id="projectModal" class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4" onclick="if(event.target===this)closeProject()">
+        <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[85vh] overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+            <div id="modalContent" class="h-[85vh] overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         PRICING SECTION  –  FIX #6: New section
+    ════════════════════════════════════════════ -->
+    <section id="pricing" class="py-24 bg-white">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center space-y-4 mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold tracking-tight">Transparent Pricing</h2>
+                <p class="text-xl text-slate-600">No surprises. We start with a free conversation.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Free Consulting card (highlighted) -->
+                <div class="relative rounded-2xl bg-slate-900 text-white p-8 shadow-2xl flex flex-col gap-4 border-4 border-slate-700 md:scale-105">
+                    <span class="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-amber-400 text-slate-900 text-xs font-bold rounded-full uppercase tracking-wider">Most Popular Start</span>
+                    <div class="text-4xl">💬</div>
+                    <h3 class="text-2xl font-bold">Free Consulting</h3>
+                    <p class="text-slate-300">We offer free consulting before pricing any project. Tell us your goals and we'll map out the best path forward — no commitment required.</p>
+                    <div class="mt-auto pt-4 border-t border-slate-700">
+                        <span class="text-3xl font-bold text-white">$0</span>
+                        <span class="text-slate-400 ml-1">to start</span>
+                    </div>
+                    <button onclick="openConsultModal(); trackClick('pricing_consult')" class="w-full py-3 bg-white text-slate-900 rounded-lg font-semibold hover:bg-slate-100 transition-colors">
+                        Request Free Consult
+                    </button>
+                </div>
+                <!-- Starter card -->
+                <div class="rounded-2xl bg-slate-50 border-2 border-slate-200 p-8 flex flex-col gap-4">
+                    <div class="text-4xl">🚀</div>
+                    <h3 class="text-2xl font-bold text-slate-900">Starter Website</h3>
+                    <p class="text-slate-600">Clean, fast, mobile-ready websites for businesses just getting started online. Perfect for restaurants, shops, and local services.</p>
+                    <ul class="text-slate-700 text-sm space-y-2">
+                        <li>✅ Custom design (no templates)</li>
+                        <li>✅ Mobile responsive</li>
+                        <li>✅ Fast load time</li>
+                        <li>✅ Contact form</li>
+                        <li>✅ Basic SEO</li>
+                    </ul>
+                    <div class="mt-auto pt-4 border-t border-slate-200">
+                        <span class="text-3xl font-bold text-slate-900">From $20</span>
+                        <p class="text-slate-500 text-xs mt-1">Final pricing depends on business needs.</p>
+                    </div>
+                    <button onclick="window.location.href='mailto:craftfortiva@gmail.com?subject=Quote%20Request%20-%20Starter%20Website&body=Hi%20FortivaCraft%2C%20I%27d%20like%20a%20quote%20for%20a%20starter%20website.'; trackClick('pricing_starter')" class="w-full py-3 bg-slate-900 text-white rounded-lg font-semibold hover:bg-slate-800 transition-colors">
+                        Request a Quote
+                    </button>
+                </div>
+                <!-- Custom card -->
+                <div class="rounded-2xl bg-slate-50 border-2 border-slate-200 p-8 flex flex-col gap-4">
+                    <div class="text-4xl">⚡</div>
+                    <h3 class="text-2xl font-bold text-slate-900">Custom Build</h3>
+                    <p class="text-slate-600">Advanced websites with booking systems, menus, galleries, and integrations. Built exactly for your business needs.</p>
+                    <ul class="text-slate-700 text-sm space-y-2">
+                        <li>✅ Everything in Starter</li>
+                        <li>✅ Booking / reservation system</li>
+                        <li>✅ Digital menu or catalog</li>
+                        <li>✅ Analytics integration</li>
+                        <li>✅ Priority support</li>
+                    </ul>
+                    <div class="mt-auto pt-4 border-t border-slate-200">
+                        <span class="text-3xl font-bold text-slate-900">Custom</span>
+                        <p class="text-slate-500 text-xs mt-1">Quoted after free consulting session.</p>
+                    </div>
+                    <button onclick="window.location.href='mailto:craftfortiva@gmail.com?subject=Quote%20Request%20-%20Custom%20Website&body=Hi%20FortivaCraft%2C%20I%27d%20like%20a%20quote%20for%20a%20custom%20website.'; trackClick('pricing_custom')" class="w-full py-3 bg-slate-900 text-white rounded-lg font-semibold hover:bg-slate-800 transition-colors">
+                        Request a Quote
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         WEBSITE BUILDER SECTION  –  FIX #4
+    ════════════════════════════════════════════ -->
+    <section class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center space-y-4 mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold tracking-tight">What Kind of Website Do You Need?</h2>
+                <p class="text-xl text-slate-600">See how your website could look</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <div class="cursor-pointer group slideUp" onclick="selectStyle('restaurant')" style="animation-delay:0s">
+                    <div id="style-restaurant" class="p-8 rounded-2xl border-2 border-slate-200 bg-white group-hover:border-slate-300 group-hover:shadow-lg transition-all duration-300">
+                        <div class="text-5xl mb-4">🍽️</div>
+                        <h3 class="text-xl font-bold mb-2">Restaurant</h3>
+                        <p class="text-slate-600 text-sm mb-4">Menu, reservations, and food imagery optimized for dining.</p>
+                        <div class="h-32 bg-gradient-to-br from-amber-50 to-orange-100 rounded-lg flex items-center justify-center text-xs text-slate-500">Restaurant preview</div>
+                    </div>
+                </div>
+                <div class="cursor-pointer group slideUp" onclick="selectStyle('service')" style="animation-delay:0.15s">
+                    <div id="style-service" class="p-8 rounded-2xl border-2 border-slate-200 bg-white group-hover:border-slate-300 group-hover:shadow-lg transition-all duration-300">
+                        <div class="text-5xl mb-4">✂️</div>
+                        <h3 class="text-xl font-bold mb-2">Service Business</h3>
+                        <p class="text-slate-600 text-sm mb-4">Booking systems, service showcase, and trust signals.</p>
+                        <div class="h-32 bg-gradient-to-br from-slate-100 to-slate-200 rounded-lg flex items-center justify-center text-xs text-slate-500">Service preview</div>
+                    </div>
+                </div>
+                <div class="cursor-pointer group slideUp" onclick="selectStyle('retail')" style="animation-delay:0.3s">
+                    <div id="style-retail" class="p-8 rounded-2xl border-2 border-slate-200 bg-white group-hover:border-slate-300 group-hover:shadow-lg transition-all duration-300">
+                        <div class="text-5xl mb-4">🛍️</div>
+                        <h3 class="text-xl font-bold mb-2">Retail / Shop</h3>
+                        <p class="text-slate-600 text-sm mb-4">Product displays, catalog, and shopping experience.</p>
+                        <div class="h-32 bg-gradient-to-br from-yellow-50 to-amber-100 rounded-lg flex items-center justify-center text-xs text-slate-500">Retail preview</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Theme Customizer – builder-scoped only -->
+            <div id="themeCustomizer" class="hidden rounded-2xl p-8 max-w-2xl mx-auto space-y-6 transition-colors duration-300" style="background:#f8fafc;">
+                <h3 class="text-2xl font-bold" id="builderTitle">Customize Your Website</h3>
+
+                <div class="space-y-2">
+                    <label class="block text-sm font-semibold">Theme</label>
+                    <button onclick="toggleBuilderDarkMode()" id="themeBtn" class="px-4 py-2 bg-slate-900 text-white rounded-lg font-semibold hover:opacity-90 transition-opacity">
+                        Switch to Dark Mode
+                    </button>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block text-sm font-semibold">Font Size</label>
+                    <div class="flex gap-2">
+                        <button onclick="setBuilderFontSize('small')"  id="fsSmall"  class="px-4 py-2 bg-slate-200 text-slate-900 rounded-lg font-semibold hover:bg-slate-300 transition-all">Small</button>
+                        <button onclick="setBuilderFontSize('normal')" id="fsNormal" class="px-4 py-2 bg-slate-900 text-white rounded-lg font-semibold">Normal</button>
+                        <button onclick="setBuilderFontSize('large')"  id="fsLarge"  class="px-4 py-2 bg-slate-200 text-slate-900 rounded-lg font-semibold hover:bg-slate-300 transition-all">Large</button>
+                    </div>
+                </div>
+
+                <!-- FIX #4 PREVIEW – always visible, never empty -->
+                <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm" id="builderPreviewWrapper">
+                    <div class="bg-slate-800 px-4 py-2 flex gap-2 items-center">
+                        <span class="w-3 h-3 rounded-full bg-red-400"></span>
+                        <span class="w-3 h-3 rounded-full bg-yellow-400"></span>
+                        <span class="w-3 h-3 rounded-full bg-green-400"></span>
+                        <span class="ml-2 text-xs text-slate-400">preview.fortivacraft.com</span>
+                    </div>
+                    <div class="builder-preview-inner p-6 space-y-4 transition-colors duration-300" id="builderPreview">
+                        <!-- populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         ABOUT SECTION
+    ════════════════════════════════════════════ -->
+    <section id="about" class="py-24 bg-slate-950 text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="space-y-6 slideUp">
+                    <h2 class="text-4xl md:text-5xl font-bold tracking-tight">About FortivaCraft</h2>
+                    <div class="space-y-4 text-slate-300 leading-relaxed">
+                        <p>We're a small but highly skilled web design team obsessed with building exceptional websites for local businesses.</p>
+                        <p>Every website we create is custom-built with precision. We focus on design, performance, and clarity—helping restaurants, shops, and service providers stand out online.</p>
+                        <p>We don't use templates or shortcuts. Your business deserves a unique digital presence that converts visitors into loyal customers.</p>
+                    </div>
+                    <div class="grid grid-cols-3 gap-8 pt-4">
+                        <div><div class="text-3xl font-bold text-white">50+</div><p class="text-slate-400 text-sm">Sites Built</p></div>
+                        <div><div class="text-3xl font-bold text-white">98%</div><p class="text-slate-400 text-sm">Client Satisfaction</p></div>
+                        <div><div class="text-3xl font-bold text-white">3x</div><p class="text-slate-400 text-sm">Avg Revenue Growth</p></div>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="bg-slate-800 rounded-2xl p-8 space-y-4 slideUp" style="animation-delay:0.1s">
+                        <div class="text-5xl">🎨</div>
+                        <h3 class="text-xl font-bold">Design Excellence</h3>
+                        <p class="text-slate-400">Beautiful, modern designs that reflect your brand.</p>
+                    </div>
+                    <div class="bg-slate-800 rounded-2xl p-8 space-y-4 slideUp" style="animation-delay:0.2s">
+                        <div class="text-5xl">⚡</div>
+                        <h3 class="text-xl font-bold">High Performance</h3>
+                        <p class="text-slate-400">Lightning-fast sites optimized for conversions.</p>
+                    </div>
+                    <div class="bg-slate-800 rounded-2xl p-8 space-y-4 slideUp" style="animation-delay:0.3s">
+                        <div class="text-5xl">🤝</div>
+                        <h3 class="text-xl font-bold">Partnership</h3>
+                        <p class="text-slate-400">We're invested in your success.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         CONTACT SECTION  –  FIX #5
+    ════════════════════════════════════════════ -->
+    <section id="contact" class="py-24 bg-white">
+        <div class="max-w-3xl mx-auto px-6 text-center space-y-12">
+            <div class="space-y-4 slideUp">
+                <h2 class="text-4xl md:text-5xl font-bold tracking-tight">Let's Build Something Great</h2>
+                <p class="text-xl text-slate-600">Reach out anytime — we respond quickly.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 slideUp" style="animation-delay:0.1s">
+                <!-- Email – pre-filled mailto -->
+                <a href="mailto:craftfortiva@gmail.com?subject=Website%20Inquiry&body=Hi%20FortivaCraft%2C%0D%0A%0D%0AI%20am%20interested%20in%20a%20website.%0D%0A%0D%0ABusiness%20type%3A%0D%0ABudget%3A%0D%0ADescription%3A" onclick="trackClick('contact_email')" class="group p-8 rounded-2xl bg-gradient-to-br from-slate-50 to-slate-100 hover:from-slate-100 hover:to-slate-200 transition-all duration-300 hover:shadow-lg hover:scale-105 cursor-pointer block">
+                    <div class="text-3xl mb-3">📧</div>
+                    <h3 class="font-bold mb-2">Email</h3>
+                    <p class="text-slate-600 group-hover:text-slate-900 transition-colors text-sm">craftfortiva@gmail.com</p>
+                </a>
+                <!-- Phone – FIX #5: proper tel: -->
+                <a href="tel:+19179360951" onclick="trackClick('contact_phone')" class="group p-8 rounded-2xl bg-gradient-to-br from-slate-50 to-slate-100 hover:from-slate-100 hover:to-slate-200 transition-all duration-300 hover:shadow-lg hover:scale-105 cursor-pointer block">
+                    <div class="text-3xl mb-3">📱</div>
+                    <h3 class="font-bold mb-2">Phone</h3>
+                    <p class="text-slate-600 group-hover:text-slate-900 transition-colors">+1 917 936 0951</p>
+                </a>
+                <!-- Instagram – FIX #5: correct URL -->
+                <a href="https://instagram.com/fortivacraft" target="_blank" onclick="trackClick('contact_instagram')" class="group p-8 rounded-2xl bg-gradient-to-br from-slate-50 to-slate-100 hover:from-slate-100 hover:to-slate-200 transition-all duration-300 hover:shadow-lg hover:scale-105 cursor-pointer block">
+                    <div class="text-3xl mb-3">📸</div>
+                    <h3 class="font-bold mb-2">Instagram</h3>
+                    <p class="text-slate-600 group-hover:text-slate-900 transition-colors">@fortivacraft</p>
+                </a>
+            </div>
+
+            <div class="bg-slate-900 text-white rounded-2xl p-8 space-y-4 slideUp" style="animation-delay:0.2s">
+                <p class="font-semibold text-lg">Ready to grow your business?</p>
+                <p class="text-slate-300">Tell us about your project and we'll schedule a free consultation.</p>
+                <!-- Schedule a Call – pre-filled mailto -->
+                <button onclick="openConsultModal(); trackClick('schedule_call')" class="w-full md:w-auto px-8 py-3 bg-white text-slate-900 rounded-lg font-semibold hover:bg-slate-100 transition-colors mt-4">
+                    Schedule a Call
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dev Icon – hidden until user scrolls to 70% of page -->
+    <div class="fixed bottom-6 right-6 w-12 h-12 cursor-pointer group z-40" id="devIcon" style="display:none;opacity:0;transition:opacity 0.3s ease;">
+        <button onclick="openDevPassword()" class="w-full h-full rounded-full bg-slate-900/5 hover:bg-slate-900/10 transition-all duration-300 flex items-center justify-center text-slate-400 hover:text-slate-900 border border-slate-200 hover:border-slate-900/20 group-hover:scale-110" title="Hidden dev menu">
+            <i class="fas fa-bolt text-xl"></i>
+        </button>
+    </div>
+
+    <!-- Password Modal -->
+    <div id="passwordModal" class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl p-8 max-w-sm w-full shadow-2xl slideUp">
+            <div class="flex items-center gap-3 mb-6">
+                <i class="fas fa-lock text-2xl text-slate-900"></i>
+                <h3 class="text-xl font-bold">Dev Access</h3>
+            </div>
+            <form onsubmit="checkPassword(event)" class="space-y-4">
+                <input type="password" id="passwordInput" placeholder="Enter password" class="w-full px-4 py-3 rounded-lg border-2 border-slate-200 focus:border-slate-900 focus:outline-none transition-colors" autocomplete="off">
+                <p id="passwordError" class="hidden text-sm text-red-500 font-medium">Incorrect password</p>
+                <button type="submit" class="w-full px-4 py-3 bg-slate-900 text-white rounded-lg font-semibold hover:bg-slate-800 transition-colors">Unlock</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dev Panel -->
+    <div id="devPanel" class="hidden fixed bottom-6 right-6 z-40 max-w-sm w-96 max-h-[90vh] overflow-y-auto">
+        <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-2xl border border-slate-700">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-bold flex items-center gap-2">
+                    <i class="fas fa-bolt text-yellow-400"></i> Dev Panel
+                </h3>
+                <button onclick="closeDevPanel()" class="p-1 hover:bg-slate-800 rounded transition-colors cursor-pointer">
+                    <i class="fas fa-x text-xl"></i>
+                </button>
+            </div>
+            <div class="space-y-4 text-sm">
+                <div class="bg-slate-800 rounded-lg p-4 space-y-2">
+                    <p class="font-semibold text-yellow-400">✏️ Edit Mode</p>
+                    <button onclick="toggleEditMode()" id="editModeBtn" class="w-full px-3 py-2 rounded text-xs font-semibold transition-all bg-slate-700 hover:bg-slate-600 text-slate-200">Enable Edit Mode</button>
+                </div>
+                <div class="bg-slate-800 rounded-lg p-4 space-y-2">
+                    <p class="font-semibold text-green-400">📊 Real Analytics</p>
+                    <div class="space-y-1 text-slate-300">
+                        <p>Page Views: <span id="pageViews" class="font-mono text-green-400">0</span></p>
+                        <p>Button Clicks: <span id="buttonClicks" class="font-mono text-green-400">0</span></p>
+                        <p>Sections Visited: <span id="sectionsVisited" class="font-mono text-green-400">0</span></p>
+                    </div>
+                </div>
+                <div class="bg-slate-800 rounded-lg p-4 space-y-2">
+                    <p class="font-semibold text-blue-400">🎨 Theme</p>
+                    <button onclick="toggleDevDarkMode()" id="devThemeToggle" class="w-full px-2 py-1 bg-slate-700 hover:bg-slate-600 text-slate-200 rounded text-xs">🌙 Dark Mode</button>
+                </div>
+                <div class="bg-red-900/30 border border-red-700 rounded-lg p-4">
+                    <button onclick="resetAllData()" class="w-full px-3 py-2 bg-red-600 hover:bg-red-700 text-white rounded text-xs font-semibold">
+                        <i class="fas fa-redo"></i> Reset All Data
+                    </button>
+                </div>
+                <p class="text-xs text-slate-500 text-center mt-4 pt-4 border-t border-slate-700">FortivaCraft • Full Stack Demo</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         CONSULT MODAL  –  Pre-fills email on submit
+    ════════════════════════════════════════════ -->
+    <div id="consultModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4" onclick="if(event.target===this)closeConsultModal()">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full shadow-2xl" style="animation:slideUp 0.3s ease-out" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h3 class="text-xl font-bold text-slate-900">Request Free Consultation</h3>
+                    <p class="text-sm text-slate-500 mt-1">We'll reply within 24 hours.</p>
+                </div>
+                <button onclick="closeConsultModal()" class="p-2 hover:bg-slate-100 rounded-lg transition-colors text-slate-500 hover:text-slate-900">
+                    <i class="fas fa-x"></i>
+                </button>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">Your Name</label>
+                    <input type="text" id="consultName" placeholder="e.g. Maria Garcia" class="w-full px-4 py-3 rounded-lg border-2 border-slate-200 focus:border-slate-900 focus:outline-none transition-colors text-sm">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">Business Type</label>
+                    <select id="consultType" class="w-full px-4 py-3 rounded-lg border-2 border-slate-200 focus:border-slate-900 focus:outline-none transition-colors text-sm bg-white">
+                        <option value="">Select your industry…</option>
+                        <option>Restaurant / Food & Beverage</option>
+                        <option>Barbershop / Salon</option>
+                        <option>Retail / Shop</option>
+                        <option>Service Business</option>
+                        <option>Coffee Shop / Café</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">Budget Range</label>
+                    <select id="consultBudget" class="w-full px-4 py-3 rounded-lg border-2 border-slate-200 focus:border-slate-900 focus:outline-none transition-colors text-sm bg-white">
+                        <option value="">Select a range…</option>
+                        <option>Under $100</option>
+                        <option>$100 – $300</option>
+                        <option>$300 – $600</option>
+                        <option>$600 – $1,000</option>
+                        <option>$1,000+</option>
+                        <option>Not sure yet</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">What do you need?</label>
+                    <textarea id="consultMessage" rows="3" placeholder="Briefly describe what you're looking for…" class="w-full px-4 py-3 rounded-lg border-2 border-slate-200 focus:border-slate-900 focus:outline-none transition-colors text-sm resize-none"></textarea>
+                </div>
+                <button onclick="submitConsultForm()" class="w-full py-3 bg-slate-900 text-white rounded-lg font-semibold hover:bg-slate-800 transition-colors">
+                    Send Inquiry →
+                </button>
+                <p class="text-xs text-slate-400 text-center">Opens your email app with details pre-filled.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         JAVASCRIPT
+    ════════════════════════════════════════════ -->
+    <script>
+    // ── CONFIG ──────────────────────────────────
+    const CONFIG = {
+        email: 'craftfortiva@gmail.com',
+        phone: '+19179360951',
+        instagram: 'https://instagram.com/fortivacraft',
+        instagram_handle: '@fortivacraft',
+        devPassword: 'lenox2010'
+    };
+
+    // ── PROJECT DATA ────────────────────────────
+    const projects = [
+        {
+            name: 'Bella Vista Restaurant',
+            type: 'restaurant',
+            description: 'Modern reservation system with digital menu showcase. Increased bookings by 240%.'
+        },
+        {
+            name: 'The Barber Collective',
+            type: 'barber',
+            description: 'Sleek booking interface with real-time availability. 3x more appointments booked online.'
+        },
+        {
+            name: 'Local Brew Coffee',
+            type: 'coffee',
+            description: 'Warm, inviting design highlighting signature blends and location. Community first.'
+        }
+    ];
+
+    // ── MODAL CONTENT TEMPLATES ─────────────────
+    const modalTemplates = {
+        restaurant: `
+            <div class="bg-amber-50 min-h-full">
+                <!-- Header -->
+                <div class="bg-amber-900 text-white px-8 py-5 flex items-center justify-between sticky top-0 z-10">
+                    <span class="text-xl font-bold tracking-wide">🍷 Bella Vista</span>
+                    <nav class="hidden md:flex gap-6 text-sm font-medium">
+                        <a href="#" class="hover:text-amber-200 transition-colors">Menu</a>
+                        <a href="#" class="hover:text-amber-200 transition-colors">Gallery</a>
+                        <a href="#" class="hover:text-amber-200 transition-colors">Events</a>
+                        <a href="#" class="hover:text-amber-200 transition-colors">Contact</a>
+                    </nav>
+                    <button onclick="closeProject()" class="text-white hover:text-amber-300 transition-colors ml-4"><i class="fas fa-x"></i></button>
+                </div>
+                <!-- Hero -->
+                <div class="bg-gradient-to-r from-amber-900 to-amber-700 text-white px-8 py-12 text-center">
+                    <h2 class="text-4xl font-bold mb-3">Fine Italian Dining</h2>
+                    <p class="text-amber-200 text-lg mb-6">Where every meal becomes a cherished memory.</p>
+                    <button class="px-6 py-3 bg-white text-amber-900 rounded-lg font-semibold hover:bg-amber-50 transition-colors">Reserve a Table</button>
+                </div>
+                <!-- Menu -->
+                <div class="px-8 py-10">
+                    <h3 class="text-2xl font-bold text-amber-900 mb-6">Our Menu</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-white rounded-xl p-5 shadow-sm flex justify-between items-center">
+                            <div>
+                                <p class="font-bold text-slate-900">Tagliatelle al Tartufo</p>
+                                <p class="text-slate-500 text-sm">Fresh pasta with black truffle &amp; parmesan</p>
+                            </div>
+                            <span class="font-bold text-amber-700">$32</span>
+                        </div>
+                        <div class="bg-white rounded-xl p-5 shadow-sm flex justify-between items-center">
+                            <div>
+                                <p class="font-bold text-slate-900">Ossobuco alla Milanese</p>
+                                <p class="text-slate-500 text-sm">Braised veal shank with gremolata</p>
+                            </div>
+                            <span class="font-bold text-amber-700">$44</span>
+                        </div>
+                        <div class="bg-white rounded-xl p-5 shadow-sm flex justify-between items-center">
+                            <div>
+                                <p class="font-bold text-slate-900">Branzino al Forno</p>
+                                <p class="text-slate-500 text-sm">Oven-baked sea bass, lemon &amp; capers</p>
+                            </div>
+                            <span class="font-bold text-amber-700">$38</span>
+                        </div>
+                        <div class="bg-white rounded-xl p-5 shadow-sm flex justify-between items-center">
+                            <div>
+                                <p class="font-bold text-slate-900">Risotto ai Funghi</p>
+                                <p class="text-slate-500 text-sm">Arborio rice, wild mushrooms, white wine</p>
+                            </div>
+                            <span class="font-bold text-amber-700">$28</span>
+                        </div>
+                        <div class="bg-white rounded-xl p-5 shadow-sm flex justify-between items-center">
+                            <div>
+                                <p class="font-bold text-slate-900">Tiramisù della Casa</p>
+                                <p class="text-slate-500 text-sm">House-made espresso &amp; mascarpone dessert</p>
+                            </div>
+                            <span class="font-bold text-amber-700">$14</span>
+                        </div>
+                        <div class="bg-white rounded-xl p-5 shadow-sm flex justify-between items-center">
+                            <div>
+                                <p class="font-bold text-slate-900">Antipasto Board</p>
+                                <p class="text-slate-500 text-sm">Cured meats, olives, aged cheeses</p>
+                            </div>
+                            <span class="font-bold text-amber-700">$22</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Reservation CTA -->
+                <div class="bg-amber-900 text-white mx-8 mb-8 rounded-2xl px-8 py-8 text-center space-y-4">
+                    <h3 class="text-xl font-bold">Reserve Your Table Tonight</h3>
+                    <p class="text-amber-200">Open Tuesday–Sunday, 5 PM – 11 PM</p>
+                    <button class="px-8 py-3 bg-white text-amber-900 rounded-lg font-bold hover:bg-amber-50 transition-colors">Book a Reservation →</button>
+                </div>
+                <!-- Results -->
+                <div class="bg-white mx-8 mb-8 rounded-2xl px-8 py-6 shadow-sm">
+                    <p class="font-bold text-slate-900 mb-2">📈 Project Results</p>
+                    <p class="text-slate-600">Modern reservation system with digital menu showcase. Increased bookings by 240%.</p>
+                    <div class="grid grid-cols-3 gap-4 mt-4">
+                        <div class="text-center"><div class="font-bold text-amber-700">+240%</div><div class="text-xs text-slate-500">Bookings</div></div>
+                        <div class="text-center"><div class="font-bold text-amber-700">6 wks</div><div class="text-xs text-slate-500">Timeline</div></div>
+                        <div class="text-center"><div class="font-bold text-amber-700">+98%</div><div class="text-xs text-slate-500">Satisfaction</div></div>
+                    </div>
+                </div>
+            </div>`,
+
+        barber: `
+            <div class="bg-slate-950 text-white min-h-full">
+                <!-- Header -->
+                <div class="bg-slate-900 px-8 py-5 flex items-center justify-between sticky top-0 z-10 border-b border-slate-700">
+                    <span class="text-xl font-bold tracking-widest uppercase">✂ The Barber Collective</span>
+                    <nav class="hidden md:flex gap-6 text-sm font-medium text-slate-400">
+                        <a href="#" class="hover:text-white transition-colors">Services</a>
+                        <a href="#" class="hover:text-white transition-colors">Team</a>
+                        <a href="#" class="hover:text-white transition-colors">Pricing</a>
+                        <a href="#" class="hover:text-white transition-colors">Book</a>
+                    </nav>
+                    <button onclick="closeProject()" class="text-slate-400 hover:text-white transition-colors ml-4"><i class="fas fa-x"></i></button>
+                </div>
+                <!-- Hero -->
+                <div class="px-8 py-12 text-center border-b border-slate-800">
+                    <h2 class="text-4xl font-bold mb-3 tracking-tight">Premium Grooming. <span class="text-yellow-400">Your Way.</span></h2>
+                    <p class="text-slate-400 text-lg mb-6">Book your seat with NYC's finest collective of barbers.</p>
+                    <button class="px-6 py-3 bg-yellow-400 text-slate-900 rounded-lg font-bold hover:bg-yellow-300 transition-colors">Book an Appointment</button>
+                </div>
+                <!-- Services -->
+                <div class="px-8 py-8">
+                    <h3 class="text-xl font-bold mb-6 text-yellow-400 uppercase tracking-wider">Services &amp; Pricing</h3>
+                    <div class="space-y-3">
+                        <div class="bg-slate-800 rounded-xl px-6 py-4 flex justify-between items-center">
+                            <div><p class="font-semibold">Classic Cut</p><p class="text-slate-400 text-sm">Scissor or clipper, includes styling</p></div>
+                            <span class="font-bold text-yellow-400">$35</span>
+                        </div>
+                        <div class="bg-slate-800 rounded-xl px-6 py-4 flex justify-between items-center">
+                            <div><p class="font-semibold">Fade + Lineup</p><p class="text-slate-400 text-sm">Skin fade with sharp edge-up</p></div>
+                            <span class="font-bold text-yellow-400">$45</span>
+                        </div>
+                        <div class="bg-slate-800 rounded-xl px-6 py-4 flex justify-between items-center">
+                            <div><p class="font-semibold">Beard Trim &amp; Shape</p><p class="text-slate-400 text-sm">Hot towel, shape, and condition</p></div>
+                            <span class="font-bold text-yellow-400">$25</span>
+                        </div>
+                        <div class="bg-slate-800 rounded-xl px-6 py-4 flex justify-between items-center">
+                            <div><p class="font-semibold">Cut + Beard Combo</p><p class="text-slate-400 text-sm">Full haircut and beard service</p></div>
+                            <span class="font-bold text-yellow-400">$55</span>
+                        </div>
+                        <div class="bg-slate-800 rounded-xl px-6 py-4 flex justify-between items-center">
+                            <div><p class="font-semibold">Kids Cut (Under 12)</p><p class="text-slate-400 text-sm">Gentle styling for young clients</p></div>
+                            <span class="font-bold text-yellow-400">$20</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Booking CTA -->
+                <div class="bg-yellow-400 text-slate-900 mx-8 mb-8 rounded-2xl px-8 py-8 text-center space-y-4">
+                    <h3 class="text-xl font-bold">Ready to look your best?</h3>
+                    <p class="text-slate-700">Mon–Sat 9AM–8PM · Sunday 10AM–6PM</p>
+                    <button class="px-8 py-3 bg-slate-900 text-white rounded-lg font-bold hover:bg-slate-800 transition-colors">Book Now →</button>
+                </div>
+                <!-- Results -->
+                <div class="bg-slate-800 mx-8 mb-8 rounded-2xl px-8 py-6">
+                    <p class="font-bold mb-2 text-yellow-400">📈 Project Results</p>
+                    <p class="text-slate-300">Sleek booking interface with real-time availability. 3x more appointments booked online.</p>
+                    <div class="grid grid-cols-3 gap-4 mt-4">
+                        <div class="text-center"><div class="font-bold text-yellow-400">3x</div><div class="text-xs text-slate-400">Appointments</div></div>
+                        <div class="text-center"><div class="font-bold text-yellow-400">5 wks</div><div class="text-xs text-slate-400">Timeline</div></div>
+                        <div class="text-center"><div class="font-bold text-yellow-400">+90%</div><div class="text-xs text-slate-400">Online Bookings</div></div>
+                    </div>
+                </div>
+            </div>`,
+
+        coffee: `
+            <div class="bg-orange-50 min-h-full">
+                <!-- Header -->
+                <div class="bg-orange-900 text-white px-8 py-5 flex items-center justify-between sticky top-0 z-10">
+                    <span class="text-xl font-bold">☕ Local Brew Coffee</span>
+                    <nav class="hidden md:flex gap-6 text-sm font-medium">
+                        <a href="#" class="hover:text-orange-200 transition-colors">Menu</a>
+                        <a href="#" class="hover:text-orange-200 transition-colors">Our Story</a>
+                        <a href="#" class="hover:text-orange-200 transition-colors">Find Us</a>
+                    </nav>
+                    <button onclick="closeProject()" class="text-white hover:text-orange-300 transition-colors ml-4"><i class="fas fa-x"></i></button>
+                </div>
+                <!-- Hero -->
+                <div class="bg-gradient-to-r from-orange-900 to-amber-700 text-white px-8 py-12 text-center">
+                    <h2 class="text-4xl font-bold mb-3">Crafted With Care,<br>Served With Soul</h2>
+                    <p class="text-orange-200 text-lg mb-6">Community-first coffee roasted fresh daily in Brooklyn.</p>
+                </div>
+                <!-- Coffee Menu -->
+                <div class="px-8 py-10">
+                    <h3 class="text-2xl font-bold text-orange-900 mb-6">☕ Our Menu</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-white rounded-xl p-5 shadow-sm flex justify-between items-center">
+                            <div><p class="font-bold text-slate-900">House Drip</p><p class="text-slate-500 text-sm">Single-origin, medium roast, daily rotation</p></div>
+                            <span class="font-bold text-orange-700">$3.50</span>
+                        </div>
+                        <div class="bg-white rounded-xl p-5 shadow-sm flex justify-between items-center">
+                            <div><p class="font-bold text-slate-900">Signature Latte</p><p class="text-slate-500 text-sm">Double espresso, steamed oat milk, honey</p></div>
+                            <span class="font-bold text-orange-700">$6.50</span>
+                        </div>
+                        <div class="bg-white rounded-xl p-5 shadow-sm flex justify-between items-center">
+                            <div><p class="font-bold text-slate-900">Cold Brew Float</p><p class="text-slate-500 text-sm">24-hour brew, vanilla cream top</p></div>
+                            <span class="font-bold text-orange-700">$7.00</span>
+                        </div>
+                        <div class="bg-white rounded-xl p-5 shadow-sm flex justify-between items-center">
+                            <div><p class="font-bold text-slate-900">Cortado</p><p class="text-slate-500 text-sm">Equal parts espresso and warm milk</p></div>
+                            <span class="font-bold text-orange-700">$5.00</span>
+                        </div>
+                        <div class="bg-white rounded-xl p-5 shadow-sm flex justify-between items-center">
+                            <div><p class="font-bold text-slate-900">Matcha Latte</p><p class="text-slate-500 text-sm">Ceremonial grade, oat or whole milk</p></div>
+                            <span class="font-bold text-orange-700">$6.00</span>
+                        </div>
+                        <div class="bg-white rounded-xl p-5 shadow-sm flex justify-between items-center">
+                            <div><p class="font-bold text-slate-900">Avocado Toast</p><p class="text-slate-500 text-sm">Sourdough, whipped feta, chili flakes</p></div>
+                            <span class="font-bold text-orange-700">$9.00</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Hours & Location -->
+                <div class="bg-white mx-8 rounded-2xl px-8 py-6 shadow-sm mb-4">
+                    <h3 class="text-lg font-bold text-orange-900 mb-4">📍 Hours &amp; Location</h3>
+                    <div class="grid md:grid-cols-2 gap-4 text-sm text-slate-700">
+                        <div class="space-y-2">
+                            <p><span class="font-semibold">Mon–Fri:</span> 7:00 AM – 7:00 PM</p>
+                            <p><span class="font-semibold">Saturday:</span> 8:00 AM – 6:00 PM</p>
+                            <p><span class="font-semibold">Sunday:</span> 9:00 AM – 4:00 PM</p>
+                        </div>
+                        <div class="space-y-2">
+                            <p><span class="font-semibold">Address:</span> 214 Bedford Ave, Brooklyn, NY</p>
+                            <p><span class="font-semibold">Phone:</span> (718) 555-0190</p>
+                            <p><span class="font-semibold">WiFi:</span> Available – ask barista</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Results -->
+                <div class="bg-orange-900 text-white mx-8 mb-8 rounded-2xl px-8 py-6">
+                    <p class="font-bold mb-2">📈 Project Results</p>
+                    <p class="text-orange-200">Warm, inviting design highlighting signature blends and location. Community first.</p>
+                    <div class="grid grid-cols-3 gap-4 mt-4">
+                        <div class="text-center"><div class="font-bold text-yellow-300">+180%</div><div class="text-xs text-orange-300">Web Traffic</div></div>
+                        <div class="text-center"><div class="font-bold text-yellow-300">4 wks</div><div class="text-xs text-orange-300">Timeline</div></div>
+                        <div class="text-center"><div class="font-bold text-yellow-300">+65%</div><div class="text-xs text-orange-300">Foot Traffic</div></div>
+                    </div>
+                </div>
+            </div>`
+    };
+
+    // ── ANALYTICS ───────────────────────────────
+    let analytics = {
+        pageViews:       parseInt(localStorage.getItem('fac_pageViews'))  || 0,
+        buttonClicks:    parseInt(localStorage.getItem('fac_buttonClicks')) || 0,
+        sectionsVisited: JSON.parse(localStorage.getItem('fac_sectionsVisited') || '[]')
+    };
+
+    let isEditMode   = false;
+    let selectedStyle = null;
+    let builderDark   = false;
+    let builderFont   = 'normal';
+
+    // ── INIT ─────────────────────────────────────
+    window.addEventListener('load', () => {
+        updateAnalytics();
+        trackPageView();
+        renderBuilderPreview();
+    });
+
+    // ── NAVIGATION ───────────────────────────────
+    function smoothScroll(id) {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function toggleMenu() {
+        const m = document.getElementById('mobileMenu');
+        m.classList.toggle('hidden');
+    }
+
+    window.addEventListener('scroll', () => {
+        const navbar = document.getElementById('navbar');
+        if (window.scrollY > 50) {
+            navbar.classList.add('bg-white/95', 'backdrop-blur-md', 'shadow-lg');
+            navbar.classList.remove('bg-transparent');
+        } else {
+            navbar.classList.remove('bg-white/95', 'backdrop-blur-md', 'shadow-lg');
+            navbar.classList.add('bg-transparent');
+        }
+    });
+
+    // ── PORTFOLIO MODAL ──────────────────────────
+    function openProject(index) {
+        const project = projects[index];
+        const html    = modalTemplates[project.type];
+        document.getElementById('modalContent').innerHTML = html;
+        document.getElementById('projectModal').classList.remove('hidden');
+        trackClick('project_' + index);
+    }
+
+    function closeProject() {
+        document.getElementById('projectModal').classList.add('hidden');
+    }
+
+    // ── WEBSITE BUILDER ──────────────────────────
+    function selectStyle(style) {
+        selectedStyle = (selectedStyle === style) ? null : style;
+        ['restaurant', 'service', 'retail'].forEach(s => {
+            const el = document.getElementById('style-' + s);
+            if (s === selectedStyle) {
+                el.classList.add('border-slate-900', 'bg-slate-50', 'shadow-lg');
+                el.classList.remove('border-slate-200', 'bg-white');
+            } else {
+                el.classList.remove('border-slate-900', 'bg-slate-50', 'shadow-lg');
+                el.classList.add('border-slate-200', 'bg-white');
+            }
+        });
+        const tc = document.getElementById('themeCustomizer');
+        if (selectedStyle) {
+            tc.classList.remove('hidden');
+            renderBuilderPreview();
+        } else {
+            tc.classList.add('hidden');
+        }
+        trackClick('style_' + style);
+    }
+
+    // Builder dark mode – ONLY scoped to builder container
+    function toggleBuilderDarkMode() {
+        builderDark = !builderDark;
+        const tc  = document.getElementById('themeCustomizer');
+        const btn = document.getElementById('themeBtn');
+        const title = document.getElementById('builderTitle');
+        if (builderDark) {
+            tc.style.background    = '#0f172a';
+            tc.style.color         = '#e2e8f0';
+            title.style.color      = '#f1f5f9';
+            btn.textContent        = 'Switch to Light Mode';
+        } else {
+            tc.style.background    = '#f8fafc';
+            tc.style.color         = '';
+            title.style.color      = '';
+            btn.textContent        = 'Switch to Dark Mode';
+        }
+        renderBuilderPreview();
+    }
+
+    // Builder font size – scoped to preview only
+    function setBuilderFontSize(size) {
+        builderFont = size;
+        ['small','normal','large'].forEach(s => {
+            const btn = document.getElementById('fs' + s.charAt(0).toUpperCase() + s.slice(1));
+            if (s === size) {
+                btn.classList.replace('bg-slate-200','bg-slate-900');
+                btn.classList.replace('text-slate-900','text-white');
+            } else {
+                btn.classList.replace('bg-slate-900','bg-slate-200');
+                btn.classList.replace('text-white','text-slate-900');
+            }
+        });
+        renderBuilderPreview();
+    }
+
+    function renderBuilderPreview() {
+        const preview = document.getElementById('builderPreview');
+        if (!preview) return;
+
+        const fontSizes = { small: '12px', normal: '16px', large: '20px' };
+        const fs        = fontSizes[builderFont] || '16px';
+        const bg        = builderDark ? '#1e293b' : '#f8fafc';
+        const textColor = builderDark ? '#e2e8f0' : '#0f172a';
+        const subColor  = builderDark ? '#94a3b8' : '#64748b';
+        const cardBg    = builderDark ? '#334155' : '#ffffff';
+        const headBg    = builderDark ? '#0f172a'  : '#1e293b';
+
+        const styleLabels = {
+            restaurant: { icon:'🍽️', title:'Welcome to Our Restaurant', sub:'Reserve your table and explore our seasonal menu.', items:['Menu','Reservations','About Us','Gallery'] },
+            service:    { icon:'✂️', title:'Professional Service You Can Trust', sub:'Book your appointment online in seconds.', items:['Services','Booking','Team','Reviews'] },
+            retail:     { icon:'🛍️', title:'Shop Our Latest Collection', sub:'Discover unique products curated just for you.', items:['Shop','Catalog','About','Contact'] }
+        };
+        const info = styleLabels[selectedStyle] || styleLabels['restaurant'];
+
+        preview.style.backgroundColor = bg;
+        preview.style.color            = textColor;
+        preview.style.fontSize         = fs;
+        preview.innerHTML = `
+            <div style="background:${headBg};padding:10px 16px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <span style="color:#fff;font-weight:700;font-size:${fs}">${info.icon} YourBusiness</span>
+                <div style="display:flex;gap:10px;">${info.items.map(i=>`<span style="color:#94a3b8;font-size:calc(${fs} - 3px)">${i}</span>`).join('')}</div>
+            </div>
+            <div style="background:linear-gradient(135deg,#334155,#1e293b);border-radius:8px;padding:20px;text-align:center;margin-bottom:12px;">
+                <div style="font-size:calc(${fs} + 8px);font-weight:800;color:#fff;margin-bottom:6px;">${info.title}</div>
+                <div style="color:#94a3b8;font-size:${fs};margin-bottom:12px;">${info.sub}</div>
+                <div style="display:inline-block;background:#fff;color:#0f172a;padding:8px 20px;border-radius:6px;font-weight:700;font-size:${fs}">Get Started →</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+                <div style="background:${cardBg};border-radius:8px;padding:12px;text-align:center;"><div style="font-size:20px;margin-bottom:4px;">⭐</div><div style="font-size:calc(${fs} - 2px);color:${subColor};">Top Rated</div></div>
+                <div style="background:${cardBg};border-radius:8px;padding:12px;text-align:center;"><div style="font-size:20px;margin-bottom:4px;">⚡</div><div style="font-size:calc(${fs} - 2px);color:${subColor};">Fast Load</div></div>
+                <div style="background:${cardBg};border-radius:8px;padding:12px;text-align:center;"><div style="font-size:20px;margin-bottom:4px;">📱</div><div style="font-size:calc(${fs} - 2px);color:${subColor};">Mobile Ready</div></div>
+            </div>`;
+    }
+
+    // ── DEV PANEL ────────────────────────────────
+    function openDevPassword() {
+        document.getElementById('passwordModal').classList.remove('hidden');
+        document.getElementById('passwordInput').focus();
+    }
+
+    function checkPassword(event) {
+        event.preventDefault();
+        const pw = document.getElementById('passwordInput').value.toLowerCase();
+        if (pw === CONFIG.devPassword) {
+            document.getElementById('passwordModal').classList.add('hidden');
+            document.getElementById('devPanel').classList.remove('hidden');
+            document.getElementById('devIcon').style.display = 'none';
+            document.getElementById('passwordInput').value = '';
+            document.getElementById('passwordError').classList.add('hidden');
+        } else {
+            document.getElementById('passwordError').classList.remove('hidden');
+            document.getElementById('passwordInput').value = '';
+        }
+    }
+
+    function closeDevPanel() {
+        document.getElementById('devPanel').classList.add('hidden');
+        document.getElementById('devIcon').style.display = 'block';
+    }
+
+    function toggleEditMode() {
+        isEditMode = !isEditMode;
+        const btn = document.getElementById('editModeBtn');
+        if (isEditMode) {
+            btn.classList.add('bg-green-600','hover:bg-green-700','text-white');
+            btn.classList.remove('bg-slate-700','hover:bg-slate-600','text-slate-200');
+            btn.textContent = '✓ EDIT MODE ON';
+        } else {
+            btn.classList.remove('bg-green-600','hover:bg-green-700','text-white');
+            btn.classList.add('bg-slate-700','hover:bg-slate-600','text-slate-200');
+            btn.textContent = 'Enable Edit Mode';
+        }
+    }
+
+    // Dev panel dark mode toggle – isolated via CSS class on body for site theming
+    // Only toggles the devTheme button label; actual dark styling kept in dev panel
+    function toggleDevDarkMode() {
+        const btn = document.getElementById('devThemeToggle');
+        const isDark = btn.textContent.includes('Dark');
+        btn.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+        // Site-level dark mode: only add/remove a dedicated site-dark class
+        document.body.classList.toggle('site-dark-mode', isDark);
+    }
+
+    function resetAllData() {
+        if (confirm('Reset all saved data? This cannot be undone.')) {
+            localStorage.clear();
+            analytics = { pageViews: 0, buttonClicks: 0, sectionsVisited: [] };
+            updateAnalytics();
+            alert('All data reset.');
+        }
+    }
+
+    // ── ANALYTICS ────────────────────────────────
+    function trackPageView() {
+        analytics.pageViews++;
+        localStorage.setItem('fac_pageViews', analytics.pageViews);
+        updateAnalytics();
+    }
+
+    function trackClick(name) {
+        analytics.buttonClicks++;
+        localStorage.setItem('fac_buttonClicks', analytics.buttonClicks);
+        updateAnalytics();
+    }
+
+    function updateAnalytics() {
+        const pv = document.getElementById('pageViews');
+        const bc = document.getElementById('buttonClicks');
+        const sv = document.getElementById('sectionsVisited');
+        if (pv) pv.textContent = analytics.pageViews;
+        if (bc) bc.textContent = analytics.buttonClicks;
+        if (sv) sv.textContent = analytics.sectionsVisited.length;
+    }
+
+    // ── MODAL OUTSIDE CLICK ──────────────────────
+    document.getElementById('passwordModal').addEventListener('click', e => {
+        if (e.target === document.getElementById('passwordModal'))
+            document.getElementById('passwordModal').classList.add('hidden');
+    });
+
+    // ── DEV ICON SCROLL VISIBILITY (Fix #3) ──────
+    // Show only after user scrolls past 70% of page; hide on scroll back up.
+    (function() {
+        const devIcon = document.getElementById('devIcon');
+        let devIconVisible = false;
+
+        function updateDevIconVisibility() {
+            const pastThreshold =
+                window.innerHeight + window.scrollY >= document.body.offsetHeight * 0.7;
+
+            if (pastThreshold && !devIconVisible) {
+                devIconVisible = true;
+                devIcon.style.display = 'block';
+                // Allow display:block to render before triggering opacity transition
+                requestAnimationFrame(() => { devIcon.style.opacity = '1'; });
+            } else if (!pastThreshold && devIconVisible) {
+                devIconVisible = false;
+                devIcon.style.opacity = '0';
+                // Wait for fade-out transition (300ms) before setting display:none
+                setTimeout(() => {
+                    if (!devIconVisible) devIcon.style.display = 'none';
+                }, 300);
+            }
+        }
+
+        window.addEventListener('scroll', updateDevIconVisibility, { passive: true });
+        // Run once on load in case page starts already scrolled
+        updateDevIconVisibility();
+    })();
+
+    // ── CONSULT MODAL (Fix #2) ───────────────────
+    function openConsultModal() {
+        document.getElementById('consultModal').classList.remove('hidden');
+        setTimeout(() => document.getElementById('consultName').focus(), 50);
+    }
+
+    function closeConsultModal() {
+        document.getElementById('consultModal').classList.add('hidden');
+    }
+
+    function submitConsultForm() {
+        const name    = (document.getElementById('consultName').value.trim())    || '(not provided)';
+        const type    = (document.getElementById('consultType').value)           || '(not selected)';
+        const budget  = (document.getElementById('consultBudget').value)         || '(not selected)';
+        const message = (document.getElementById('consultMessage').value.trim()) || '(not provided)';
+
+        const subject = encodeURIComponent('Free Consultation Request');
+        const body    = encodeURIComponent(
+            'Hi FortivaCraft,\r\n\r\n'           +
+            'I would like a free consultation.\r\n\r\n' +
+            'Name: '          + name    + '\r\n'  +
+            'Business type: ' + type    + '\r\n'  +
+            'Budget range: '  + budget  + '\r\n'  +
+            'What I need: '   + message + '\r\n\r\n' +
+            'Preferred contact method: (email / phone / either)'
+        );
+
+        window.location.href = 'mailto:craftfortiva@gmail.com?subject=' + subject + '&body=' + body;
+        closeConsultModal();
+        trackClick('consult_submit');
+    }
+    </script>
+</body>
+</html>
